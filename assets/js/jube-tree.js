@@ -1,15 +1,22 @@
+// The hierarchy is read from the documentation: docs/AskJooby/AgentHierarchy/agent-hierarchy.json, which the product
+// repository writes from its agent hierarchy document. The path is given by data-src on #jtree.
 (function () {
-  var root = document.getElementById('jtree');
-  if (!root) return;
-  var TR = window.JUBE_TREE || [];
-  var JT = window.JUBE_TOOLS || { ops: {}, leaf: {} };
+  var host = document.getElementById('jtree');
+  if (!host || !host.getAttribute('data-src') || !window.fetch) return;
+  fetch(host.getAttribute('data-src'))
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (map) { drawTree(host, map.tree || [], map.tools || { ops: {}, leaf: {} }); })
+    .catch(function () { host.textContent = ''; });
+})();
+
+function drawTree(root, TR, JT) {
   if (!TR.length) return;
 
   var T = 'oklch(66% 0.11 180)', TL = 'oklch(84% 0.08 180)', W = 'oklch(98.8% 0.003 100)',
       LN = 'oklch(86% 0.01 100)', BD = 'oklch(80% 0.07 180)', LK = 'oklch(80% 0.07 180)';
   var KC = { R: ['oklch(95% 0.03 180)', LK, 'read'], W: ['oklch(95% 0.06 85)', 'oklch(78% 0.13 85)', 'write'], D: ['oklch(92% 0.09 65)', 'oklch(64% 0.16 55)', 'delete'] };
 
-  var state = { th: 3, tg: 2, tl: 0, hv: null };
+  var state = { th: Math.min(3, TR.length - 1), tg: 0, tl: 0, hv: null };
 
   function cnt(h) { return h.g.reduce(function (a, g) { return a + g[1].length; }, 0); }
   var total = TR.reduce(function (a, h) { return a + cnt(h); }, 0);
@@ -93,9 +100,11 @@
     leaves.forEach(function (l, k) { paths.push(curve(910, gy(gi), 980, ltop + k * lp + 17, T, k === li ? 2.5 : 1.5, k === li ? 1 : 0.5)); });
 
     var tl = (leaves[li] && JT.leaf && JT.leaf[leaves[li][0]]) || [];
-    var tp = 44, ttot = tl.length * tp - 10;
-    var lcy = ltop + li * lp + 17, ttop = Math.max(70, lcy - ttot / 2), tH = Math.max(540, ttop + ttot + 30);
-    tl.forEach(function (n, k) { paths.push(curve(1300, lcy, 1370, ttop + k * tp + 17, T, 1.5, 0.8)); });
+    // The diagram keeps one height whatever is selected, so the page below it never moves: long tool lists close up.
+    var tH = Math.max(540, 60 + TR.length * 44 + 20);
+    var tp = Math.min(44, Math.floor(470 / Math.max(1, tl.length))), th = Math.min(34, tp - 3), ttot = tl.length * tp - 10;
+    var lcy = ltop + li * lp + 17, ttop = Math.max(70, Math.min(lcy - ttot / 2, tH - 8 - ttot));
+    tl.forEach(function (n, k) { paths.push(curve(1300, lcy, 1370, ttop + k * tp + th / 2, T, 1.5, 0.8)); });
 
     var sel = G ? gInfo(G) : hInfo(H);
     var tI = state.hv || dflt(H, G, li);
@@ -120,7 +129,7 @@
 
     var toolDivs = tl.map(function (n, k) {
       var o = (JT.ops && JT.ops[n]) || ['R'];
-      return '<div data-tool="' + esc(n) + '" style="position:absolute;left:1370px;top:' + (ttop + k * tp) + 'px;width:320px;height:34px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;border-radius:8px;font-size:14px;line-height:1.15;color:oklch(20% 0.005 100);background:' + KC[o[0]][0] + ';border:1px solid ' + KC[o[0]][1] + ';cursor:default"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">' + esc(n) + '</span></div>';
+      return '<div data-tool="' + esc(n) + '" style="position:absolute;left:1370px;top:' + (ttop + k * tp) + 'px;width:320px;height:' + th + 'px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;border-radius:8px;font-size:14px;line-height:1.15;color:oklch(20% 0.005 100);background:' + KC[o[0]][0] + ';border:1px solid ' + KC[o[0]][1] + ';cursor:default"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">' + esc(n) + '</span></div>';
     }).join('');
 
 
@@ -143,7 +152,7 @@
           head(1370, 'Owned by the Joobrik', 'Tools', toolTotal, tl.length + ' here · ' + toolTotal + ' in all') +
           toolDivs +
         '</div></div></div>' +
-      '<div data-info style="border-top:1px solid oklch(91% 0.008 100);padding-top:14px;min-height:96px;display:flex;flex-direction:column;gap:4px">' + infoHtml(tI) + '</div>';
+      '<div data-info style="border-top:1px solid oklch(91% 0.008 100);padding-top:14px;height:168px;overflow-y:auto;display:flex;flex-direction:column;gap:4px">' + infoHtml(tI) + '</div>';
 
     mount(html);
 
@@ -201,4 +210,4 @@
   document.head.appendChild(css);
 
   render();
-})();
+}

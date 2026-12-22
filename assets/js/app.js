@@ -3,12 +3,15 @@
   var side = document.getElementById('side');
   var sideNav = document.getElementById('side-nav');
   var sideBtn = document.getElementById('side-toggle');
+  var sideLabel = document.getElementById('side-label');
   function setSide(open) {
     if (!side) return;
     side.classList.toggle('w-10', !open);
     side.classList.toggle('w-[260px]', open);
     sideNav.hidden = !open;
-    sideBtn.querySelector('[data-icon]').textContent = open ? '×' : '☰';
+    sideBtn.querySelector('[data-icon-open]').toggleAttribute('hidden', open);
+    sideBtn.querySelector('[data-icon-close]').toggleAttribute('hidden', !open);
+    if (sideLabel) sideLabel.hidden = open;
     sideBtn.title = open ? 'Hide menu' : 'Show menu';
     sideBtn.setAttribute('aria-label', sideBtn.title);
   }
@@ -19,12 +22,13 @@
       localStorage.setItem('jube-side', open ? 'open' : 'closed');
       setSide(open);
     });
+    if (sideLabel) sideLabel.addEventListener('click', function () { sideBtn.click(); });
   }
 
   // Mobile menu
   var mBtn = document.getElementById('mnav-toggle');
   var mNav = document.getElementById('mnav');
-  if (mBtn && mNav) mBtn.addEventListener('click', function () { mNav.hidden = !mNav.hidden; });
+  if (mBtn && mNav) mBtn.addEventListener('click', function () { mNav.hidden = !mNav.hidden; mBtn.setAttribute('aria-expanded', String(!mNav.hidden)); });
 
   // Ask Jooby stable tabs
   var tabs = document.querySelectorAll('[data-stable]');
@@ -160,34 +164,6 @@
       });
       toc.hidden = false;
     }
-  }
-
-  // Analytics opt-out on the privacy page: the choice lives in local storage and is read before Google Analytics loads
-  var anBtn = document.querySelector('[data-analytics-toggle]');
-  if (anBtn) {
-    var anState = document.querySelector('[data-analytics-state]');
-    var anOff = function () { try { return localStorage.getItem('jube-analytics') === 'off'; } catch (e) { return false; } };
-    var anPaint = function () {
-      var off = anOff() || navigator.globalPrivacyControl === true;
-      anBtn.textContent = anOff() ? 'Turn analytics on' : 'Turn analytics off';
-      anState.textContent = off ? 'Analytics is off in this browser.' : 'Analytics is on in this browser.';
-    };
-    anBtn.addEventListener('click', function () {
-      var turnOff = !anOff();
-      try { if (turnOff) localStorage.setItem('jube-analytics', 'off'); else localStorage.removeItem('jube-analytics'); } catch (e) {}
-      if (turnOff) {
-        var host = location.hostname.split('.'), domains = ['', location.hostname];
-        if (host.length > 2) domains.push(host.slice(-2).join('.'));
-        document.cookie.split(';').forEach(function (c) {
-          var n = c.split('=')[0].trim();
-          if (/^_ga(_|$)/.test(n)) domains.forEach(function (d) {
-            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
-          });
-        });
-      }
-      anPaint();
-    });
-    anPaint();
   }
 
   // GitHub star count, fetched straight from GitHub and cached for an hour; the link keeps working if the fetch fails
