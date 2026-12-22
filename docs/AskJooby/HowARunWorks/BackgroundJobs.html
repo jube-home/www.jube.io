@@ -2728,8 +2728,8 @@ wherever the operation is also a plain read, answers at once.</p>
 model drift job runs on a schedule and is not started by anyone. The RAG corpus sync runs once, in the background, when
 a node with <code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> on starts, and then ends; nothing starts it and nothing waits for it. Its progress is
 on the <code class="language-plaintext highlighter-rouge">RagHash</code> row and in the log, and is described on
-the <a href="../RagCorpus/SyncTask/index.html">RAG Corpus start-up task</a> page. It also needs <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> on, loads the
-corpus as it is without calling any embedding engine (the corpus is embedded at build time), and is the background job
+the <a href="../RagCorpus/SyncTask/index.html">RAG Corpus start-up task</a> page. It does not depend on <code class="language-plaintext highlighter-rouge">EnableAskJooby</code>, loads
+the corpus as it is without calling any embedding engine (the corpus is embedded at build time), and is the background job
 <code class="language-plaintext highlighter-rouge">RagCorpusSyncJobs:Sync</code> in the job counters that the First Responder reads.</p>
 
     

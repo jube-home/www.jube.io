@@ -2767,8 +2767,8 @@ many small files are stored in blocks, and grows with the vectors.</p>
 <code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> is <code class="language-plaintext highlighter-rouge">True</code> for <code class="language-plaintext highlighter-rouge">jube-jobs</code> and <code class="language-plaintext highlighter-rouge">False</code> for <code class="language-plaintext highlighter-rouge">jube-api</code> and <code class="language-plaintext highlighter-rouge">jube-ui</code>, next to the other background
 job switches. In the single node <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> of the repository root (one <code class="language-plaintext highlighter-rouge">jube</code> service) there is no such
 separation, and the default (<code class="language-plaintext highlighter-rouge">True</code>) is left, so the single node syncs itself.</li>
-  <li><strong>Ask Jooby off.</strong> <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> must be <code class="language-plaintext highlighter-rouge">True</code> for the task to run; with it off the task writes one line and
-nothing else. In the cluster files <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> comes from <code class="language-plaintext highlighter-rouge">${EnableAskJooby}</code>.</li>
+  <li><strong>Ask Jooby off.</strong> The task does not depend on <code class="language-plaintext highlighter-rouge">EnableAskJooby</code>: the corpus is loaded whether Ask Jooby is on or off,
+so the Bites are there the moment it is switched on.</li>
   <li><strong>No engine is involved.</strong> The task loads the corpus as it is. A release carries a fully embedded corpus; a chunk
 without a vector is found by its text.</li>
   <li><strong>A fresh installation.</strong> The migrations create an empty <code class="language-plaintext highlighter-rouge">AskJoobyRagChunk</code> and an empty <code class="language-plaintext highlighter-rouge">RagHash</code>. About 15 seconds

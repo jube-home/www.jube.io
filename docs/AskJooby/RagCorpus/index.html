@@ -2614,7 +2614,7 @@ a local build with <code class="language-plaintext highlighter-rouge">-p:RagEmbe
 the vector is never asked for again. An ordinary build, CI, the image build and the platform never embed.</li>
   <li>Nothing arrives through a migration. A new database starts with an empty <code class="language-plaintext highlighter-rouge">AskJoobyRagChunk</code> table, a database upgraded
 from version 1 has the table emptied by the migration, and the start-up task fills it. The task runs only on a node
-where <code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> and <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> are both <code class="language-plaintext highlighter-rouge">True</code>, once, about 15 seconds after the node starts, and
+where <code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> is <code class="language-plaintext highlighter-rouge">True</code>, whether or not Ask Jooby is on, once, about 15 seconds after the node starts, and
 loads the manifest exactly as it is.</li>
 </ul>
 

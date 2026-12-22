@@ -2610,12 +2610,8 @@ starts: a new installation starts at once with an empty table and the task fills
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> is <code class="language-plaintext highlighter-rouge">True</code> (the default) <strong>and</strong> <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> is <code class="language-plaintext highlighter-rouge">True</code></td>
-      <td>The task runs, once, about 15 seconds after the node starts (<code class="language-plaintext highlighter-rouge">RagCorpusSyncJobs.StartDelay</code>), and ends when it has finished.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">EnableAskJooby</code> is not <code class="language-plaintext highlighter-rouge">True</code></td>
-      <td>Nothing happens beyond one log line, <code class="language-plaintext highlighter-rouge">RagCorpusSyncJobs: the corpus sync was skipped because Ask Jooby is off.</code> It takes no lock, reads no directory and writes no <code class="language-plaintext highlighter-rouge">RagHash</code> row.</td>
+      <td><code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> is <code class="language-plaintext highlighter-rouge">True</code> (the default)</td>
+      <td>The task runs, once, about 15 seconds after the node starts (<code class="language-plaintext highlighter-rouge">RagCorpusSyncJobs.StartDelay</code>), and ends when it has finished, whether or not <code class="language-plaintext highlighter-rouge">EnableAskJooby</code> is <code class="language-plaintext highlighter-rouge">True</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">EnableRagCorpusSync</code> is not <code class="language-plaintext highlighter-rouge">True</code></td>
@@ -2663,7 +2659,7 @@ the <a href="../../../Concepts/EnvironmentVariables/index.html">Environment Vari
     <tr>
       <td><code class="language-plaintext highlighter-rouge">EnableAskJooby</code></td>
       <td><code class="language-plaintext highlighter-rouge">False</code></td>
-      <td>The task also needs Ask Jooby on.</td>
+      <td>Has no effect on the task: it loads the corpus whether Ask Jooby is on or off.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">RagCorpusDirectory</code></td>
