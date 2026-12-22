@@ -2620,7 +2620,7 @@ locking down deliberately before a production build.</p>
     </tr>
     <tr>
       <td>etcd</td>
-      <td>v3.5.34</td>
+      <td>v3.5.37</td>
     </tr>
     <tr>
       <td>Redis</td>
@@ -2650,7 +2650,7 @@ locking down deliberately before a production build.</p>
 <p>etcd is Patroni’s leader-election store, having five nodes, deliberately odd, such that a network partition cannot
 produce a tied vote (see <a href="../DeploymentRunbook/index.html#architecture-overview">Architecture Overview</a>).</p>
 
-<p>It is built from <code class="language-plaintext highlighter-rouge">Jube.Cluster/etcd/Dockerfile</code>, being the stock <code class="language-plaintext highlighter-rouge">quay.io/coreos/etcd:v3.5.34</code> binaries (statically
+<p>It is built from <code class="language-plaintext highlighter-rouge">Jube.Cluster/etcd/Dockerfile</code>, being the stock <code class="language-plaintext highlighter-rouge">quay.io/coreos/etcd:v3.5.37</code> binaries (statically
 linked, hence any base image can run them) copied onto Alpine, with an entrypoint that bootstraps etcd’s username and
 password auth once, idempotently, on the startup of every node (it creates a <code class="language-plaintext highlighter-rouge">root</code> user and a <code class="language-plaintext highlighter-rouge">patroni</code> user scoped to
 Patroni’s DCS key prefix, then enables auth, which is a no-op on every later restart once auth is already on). Every
@@ -2675,7 +2675,7 @@ indefinitely. The image is tagged and referenced as <code class="language-plaint
     <tr>
       <td><code class="language-plaintext highlighter-rouge">etcd1</code> … <code class="language-plaintext highlighter-rouge">etcd5</code></td>
       <td><code class="language-plaintext highlighter-rouge">${ETCD_IMAGE}</code></td>
-      <td><code class="language-plaintext highlighter-rouge">v3.5.34</code></td>
+      <td><code class="language-plaintext highlighter-rouge">v3.5.37</code></td>
       <td>Built, not pulled, see above. <code class="language-plaintext highlighter-rouge">ETCDCTL_API=3</code>. Client auth mandatory.</td>
     </tr>
   </tbody>
@@ -2991,11 +2991,9 @@ and are to be checked again after any rebuild.</p>
     <div class="text-xs text-base-content/70 text-pretty">Every pull request tested in the open.</div>
     
     <div class="flex flex-wrap gap-2">
-      <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/jube-build-unit-tests.yml" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/jube-build-unit-tests.yml/badge.svg?branch=master" alt="Unit tests status" class="h-5 w-auto block"></a>
-      <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/jube-build-end-to-end-tests.yml" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/jube-build-end-to-end-tests.yml/badge.svg?branch=master" alt="End-to-end tests status" class="h-5 w-auto block"></a>
+      <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/pull-request.yml?query=event%3Apull_request+branch%3Adevelop" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/pull-request.yml/badge.svg?branch=develop&amp;event=pull_request" alt="Pull request gate status: tests, automated security tests, OWASP ZAP and CodeQL" class="h-5 w-auto block"></a>
       <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/github-code-scanning/codeql" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/github-code-scanning/codeql/badge.svg?branch=master" alt="CodeQL status" class="h-5 w-auto block"></a>
       <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/trivy.yml" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/trivy.yml/badge.svg?branch=master" alt="Trivy status" class="h-5 w-auto block"></a>
-      <a href="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/zap.yml" target="_blank" rel="noopener" class="no-underline"><img src="https://github.com/jube-home/aml-fraud-transaction-monitoring/actions/workflows/zap.yml/badge.svg?branch=master" alt="OWASP ZAP status" class="h-5 w-auto block"></a>
     </div>
   </div>
 </aside>
